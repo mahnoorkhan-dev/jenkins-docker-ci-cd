@@ -20,39 +20,45 @@ pipeline {
                     setlocal enabledelayedexpansion
                     set FAILURES=0
 
-                    echo ^<?xml version="1.0" encoding="UTF-8"?^> > test-results.xml
-                    echo ^<testsuite name="HTML_Quality_Tests" tests="4"^> >> test-results.xml
+                    (
+                        echo ^<?xml version="1.0" encoding="UTF-8"?^>
+                        echo ^<testsuite name="HTML_Quality_Tests" tests="4"^>
 
-                    if exist index.html (
-                        echo   ^<testcase name="index.html exists" /^> >> test-results.xml
-                    ) else (
-                        echo   ^<testcase name="index.html exists"^>^<failure message="index.html file is missing"/^>^</testcase^> >> test-results.xml
-                        set /a FAILURES+=1
-                    )
+                        if exist index.html (
+                            echo   ^<testcase name="index.html exists" /^>
+                        ) else (
+                            echo   ^<testcase name="index.html exists"^>^<failure message="index.html is missing"/^>^</testcase^>
+                            set /a FAILURES+=1
+                        )
 
-                    findstr /i "<html" index.html >nul && (
-                        echo   ^<testcase name="Has HTML root tag" /^> >> test-results.xml
-                    ) || (
-                        echo   ^<testcase name="Has HTML root tag"^>^<failure message="Missing html tag"/^>^</testcase^> >> test-results.xml
-                        set /a FAILURES+=1
-                    )
+                        findstr /i "<html" index.html >nul
+                        if not errorlevel 1 (
+                            echo   ^<testcase name="Has HTML root tag" /^>
+                        ) else (
+                            echo   ^<testcase name="Has HTML root tag"^>^<failure message="Missing html tag"/^>^</testcase^>
+                            set /a FAILURES+=1
+                        )
 
-                    findstr /i "<title" index.html >nul && (
-                        echo   ^<testcase name="Has title tag" /^> >> test-results.xml
-                    ) || (
-                        echo   ^<testcase name="Has title tag"^>^<failure message="Missing title tag"/^>^</testcase^> >> test-results.xml
-                        set /a FAILURES+=1
-                    )
+                        findstr /i "<title" index.html >nul
+                        if not errorlevel 1 (
+                            echo   ^<testcase name="Has title tag" /^>
+                        ) else (
+                            echo   ^<testcase name="Has title tag"^>^<failure message="Missing title tag"/^>^</testcase^>
+                            set /a FAILURES+=1
+                        )
 
-                    findstr /i "<h1" index.html >nul && (
-                        echo   ^<testcase name="Has main h1 heading" /^> >> test-results.xml
-                    ) || (
-                        echo   ^<testcase name="Has main h1 heading"^>^<failure message="Missing h1 heading"/^>^</testcase^> >> test-results.xml
-                        set /a FAILURES+=1
-                    )
+                        findstr /i "<h1" index.html >nul
+                        if not errorlevel 1 (
+                            echo   ^<testcase name="Has main h1 heading" /^>
+                        ) else (
+                            echo   ^<testcase name="Has main h1 heading"^>^<failure message="Missing h1 heading"/^>^</testcase^>
+                            set /a FAILURES+=1
+                        )
 
-                    echo ^</testsuite^> >> test-results.xml
+                        echo ^</testsuite^>
+                    ) > test-results.xml
 
+                    type test-results.xml
                     echo Total Test Failures: !FAILURES!
                     if !FAILURES! GTR 0 (
                         echo QUALITY GATE FAILED! Stopping pipeline.
