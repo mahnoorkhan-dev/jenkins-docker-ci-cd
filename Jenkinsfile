@@ -31,7 +31,7 @@ pipeline {
                             set /a FAILURES+=1
                         )
 
-                        findstr /i "<html" index.html >nul
+                        C:\Windows\System32\findstr.exe /i "<html" index.html >nul
                         if not errorlevel 1 (
                             echo   ^<testcase name="Has HTML root tag" /^>
                         ) else (
@@ -39,7 +39,7 @@ pipeline {
                             set /a FAILURES+=1
                         )
 
-                        findstr /i "<title" index.html >nul
+                        C:\Windows\System32\findstr.exe /i "<title" index.html >nul
                         if not errorlevel 1 (
                             echo   ^<testcase name="Has title tag" /^>
                         ) else (
@@ -47,7 +47,7 @@ pipeline {
                             set /a FAILURES+=1
                         )
 
-                        findstr /i "<h1" index.html >nul
+                        C:\Windows\System32\findstr.exe /i "<h1" index.html >nul
                         if not errorlevel 1 (
                             echo   ^<testcase name="Has main h1 heading" /^>
                         ) else (
